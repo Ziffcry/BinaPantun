@@ -1,0 +1,362 @@
+[
+  {
+    "id": "sample-01",
+    "themes": [
+      "Budi bahasa"
+    ],
+    "lines": [
+      "Dua merpati di pohon jati,",
+      "Turun mematuk padi di laman;",
+      "Manis bicara menambat hati,",
+      "Budi dikenang sepanjang zaman."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 1
+      }
+    ]
+  },
+  {
+    "id": "sample-02",
+    "themes": [
+      "Persahabatan"
+    ],
+    "lines": [
+      "Memetik pandan di tepi jalan,",
+      "Daunnya wangi dibawa pergi;",
+      "Ketika susah hilang haluan,",
+      "Sahabat sejati menemani diri."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 2
+      }
+    ]
+  },
+  {
+    "id": "sample-03",
+    "themes": [
+      "Alam semula jadi"
+    ],
+    "lines": [
+      "Anak keluang terbang petang,",
+      "Melintas sawah menuju kali;",
+      "Biar rimbun hutan terbentang,",
+      "Agar sungai jernih kembali."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 3
+      }
+    ]
+  },
+  {
+    "id": "sample-04",
+    "themes": [
+      "Rindu"
+    ],
+    "lines": [
+      "Embun menitis di hujung jari,",
+      "Buah berangan jatuh ke tanah;",
+      "Biar jauh membawa diri,",
+      "Terbayang ibu di muka rumah."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 4
+      }
+    ]
+  },
+  {
+    "id": "sample-05",
+    "themes": [
+      "Ilmu"
+    ],
+    "lines": [
+      "Burung tempua membina sarang,",
+      "Sehelai jerami dibawa pula;",
+      "Ilmu dicari hingga ke seberang,",
+      "Usah malu bertanya semula."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 5
+      }
+    ]
+  },
+  {
+    "id": "sample-06",
+    "themes": [
+      "Keluarga"
+    ],
+    "lines": [
+      "Sampan kecil ditambat dahulu,",
+      "Di bawah teduh pohon jati;",
+      "Hangat pelukan ayah dan ibu,",
+      "Menjadi bekal di dalam hati."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 6
+      }
+    ]
+  },
+  {
+    "id": "sample-07",
+    "themes": [
+      "Kasih sayang"
+    ],
+    "lines": [
+      "Bunga kemboja di tepi perigi,",
+      "Kelopaknya gugur di atas batu;",
+      "Andai esok kau pergi lagi,",
+      "Simpanlah surat pengubat rindu."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 7
+      }
+    ]
+  },
+  {
+    "id": "sample-08",
+    "themes": [
+      "Guru"
+    ],
+    "lines": [
+      "Mencari kerang di tepi muara,",
+      "Air surut menjelang pagi;",
+      "Guru mengajar mengenal aksara,",
+      "Kini kubaca puisi sendiri."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 8
+      }
+    ]
+  },
+  {
+    "id": "sample-09",
+    "themes": [
+      "Kesyukuran"
+    ],
+    "lines": [
+      "Layang-layang di atas awan,",
+      "Benangnya putus jatuh ke desa;",
+      "Walau sedikit rezeki di tangan,",
+      "Syukur menjadikan hidup bahagia."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 9
+      }
+    ]
+  },
+  {
+    "id": "sample-10",
+    "themes": [
+      "Harapan"
+    ],
+    "lines": [
+      "Di tepi telaga tumbuh selasih,",
+      "Daunnya basah disiram hujan;",
+      "Walaupun langkah terasa letih,",
+      "Esok masih ada harapan."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 10
+      }
+    ]
+  },
+  {
+    "id": "sample-11",
+    "themes": [
+      "Kampung"
+    ],
+    "lines": [
+      "Pucuk buluh di balik batu,",
+      "Dibelai angin dari selatan;",
+      "Bunyi lesung mengusik rindu,",
+      "Pada kampung dalam ingatan."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 11
+      }
+    ]
+  },
+  {
+    "id": "sample-12",
+    "themes": [
+      "Kehidupan"
+    ],
+    "lines": [
+      "Anak rusa di balik paya,",
+      "Turun minum di celah batu;",
+      "Hidup berjiran saling percaya,",
+      "Pintu terbuka setiap waktu."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 12
+      }
+    ]
+  },
+  {
+    "id": "sample-13",
+    "themes": [
+      "Semangat"
+    ],
+    "lines": [
+      "Mengutip lokan di tepi pantai,",
+      "Singgah sebentar di bawah nangka;",
+      "Biar lambat asalkan sampai,",
+      "Jatuh sekali bangun semula."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 13
+      }
+    ]
+  },
+  {
+    "id": "sample-14",
+    "themes": [
+      "Perpisahan"
+    ],
+    "lines": [
+      "Gugur sehelai daun sena,",
+      "Hanyut perlahan ke seberang;",
+      "Tamat sudah masa bersama,",
+      "Tawa mesra masih terbayang."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 14
+      }
+    ]
+  },
+  {
+    "id": "sample-15",
+    "themes": [
+      "Kebaikan"
+    ],
+    "lines": [
+      "Anak pipit di atas dahan,",
+      "Terbang berdua ke hujung tanjung;",
+      "Sebungkus nasi kita hulurkan,",
+      "Buat bekalan pulang ke kampung."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 15
+      }
+    ]
+  },
+  {
+    "id": "sample-16",
+    "themes": [
+      "Pendidikan"
+    ],
+    "lines": [
+      "Daun keladi di tepi sawah,",
+      "Titisan embun jatuh ke bumi;",
+      "Rajin membaca ilmu bertambah,",
+      "Luas terbuka pandangan kami."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 16
+      }
+    ]
+  },
+  {
+    "id": "sample-17",
+    "themes": [
+      "Kenangan"
+    ],
+    "lines": [
+      "Kelip-kelip di pohon berembang,",
+      "Terbang rendah di celah kabut;",
+      "Wajah sahabat masih terbayang,",
+      "Suara tawanya bagai menyahut."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 17
+      }
+    ]
+  },
+  {
+    "id": "sample-18",
+    "themes": [
+      "Kejujuran"
+    ],
+    "lines": [
+      "Bunga melur disusun rapi,",
+      "Harum semerbak di ruang tamu;",
+      "Jujur bicara tenanglah hati,",
+      "Orang percaya akan katamu."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 18
+      }
+    ]
+  },
+  {
+    "id": "sample-19",
+    "themes": [
+      "Perantauan"
+    ],
+    "lines": [
+      "Singgah nelayan di Pulau Pinang,",
+      "Menjual ikan di pekan lama;",
+      "Biar jauh pergi berdagang,",
+      "Bahasa ibunda dibawa bersama."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 19
+      }
+    ]
+  },
+  {
+    "id": "sample-20",
+    "themes": [
+      "Kerjasama"
+    ],
+    "lines": [
+      "Membawa rotan dari hulu,",
+      "Singgah di jeti membawa bekalan;",
+      "Andai jiran saling membantu,",
+      "Kerja yang berat terasa ringan."
+    ],
+    "sources": [
+      {
+        "file": "examples/pantun.json",
+        "row": 20
+      }
+    ]
+  }
+]

@@ -1,0 +1,39 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+
+# Source material, generated indexes and training exports
+data/
+DATA PANTUN CSC575/
+*.xlsx
+*.pdf
+*.zip
+*.jsonl
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+training/gemma3-4b-pantun-lora/
+training/checkpoint-*/
+training/outputs/
+
+# Local runtimes and temporary files
+.runtime/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+node_modules/
+*.log
+backups/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

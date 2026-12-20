@@ -1,0 +1,5 @@
+-r requirements-transformers.txt
+datasets>=3,<5
+trl>=0.26,<1
+peft>=0.14,<1
+bitsandbytes>=0.45

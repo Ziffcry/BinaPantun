@@ -1,0 +1,13 @@
+import {spawn} from 'node:child_process';
+import {existsSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const root = path.dirname(fileURLToPath(import.meta.url));
+const local = path.join(root, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
+const python = process.env.PYTHON || (existsSync(local) ? local : process.platform === 'win32' ? 'python' : 'python3');
+const task = process.argv[2] === 'ingest' ? 'corpus.py' : 'backend.py';
+const child = spawn(python, ['-X', 'utf8', path.join(root, task), ...process.argv.slice(3)], {cwd: root, stdio: 'inherit'});
+child.on('error', error => {console.error(`Python could not start: ${error.message}. See README.md.`); process.exitCode = 1;});
+child.on('exit', code => {process.exitCode = code ?? 1;});
+process.on('SIGINT', () => child.kill('SIGINT'));
+process.on('SIGTERM', () => child.kill('SIGTERM'));

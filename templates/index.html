@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10362c">
+  <meta name="description" content="Bina Pantun — cipta, semak dan sunting pantun daripada tema atau maksud pilihan anda.">
+  <title>Bina Pantun · Edisi Gemini</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="#cipta" aria-label="Bina Pantun, halaman utama"><span class="brand-mark" aria-hidden="true"></span><span>Bina Pantun</span></a>
+    <nav aria-label="Navigasi utama"><a href="#cipta" id="create-link" class="active">Cipta Pantun</a><button id="guide-open" class="nav-button">Panduan <span aria-hidden="true">↗</span></button></nav>
+  </div></header>
+  <main id="main">
+    <div class="wings" aria-hidden="true">
+      <div class="wing wing-left"><div class="player"><div class="puppet"></div></div></div>
+      <div class="wing wing-right"><div class="player"><div class="puppet"></div></div></div>
+    </div>
+    <div class="page-shell">
+
+      <div class="sheet-nav"><ol class="steps" aria-label="Langkah penciptaan"><li data-step="input" class="current"><span>01</span> Idea</li><li data-step="results"><span>02</span> Draf</li><li data-step="complete"><span>03</span> Selesai</li></ol><button type="button" class="motion-toggle"><span class="motion-icon" aria-hidden="true"></span><span class="motion-label">Gerakkan wayang</span></button></div>
+
+      <section id="input-page" class="page" aria-labelledby="input-title">
+        <div class="hero"><h1 id="input-title" tabindex="-1">Karang serangkap <em>pantun</em></h1><p>Pilih tema atau sampaikan maksud anda dalam serangkap pantun.</p></div>
+        <div class="workspace input-workspace">
+          <section class="panel form-panel"><div class="panel-heading"><h2>Mulakan dengan idea anda</h2></div>
+            <form id="generate-form">
+              <fieldset class="mode-fieldset"><legend class="sr-only">Pilih mod input</legend><div class="mode-switch"><label><input type="radio" name="mode" value="tema"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 21 12-12M6 18C3 7 11 3 21 3c0 5-1 8-3 10l-5 1 3 1c-3 3-7 3-10 3Z"/></svg>Tema</span></label><label><input type="radio" name="mode" value="maksud" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 8 0 0 1-9 8q-2 0-4-1l-5 3 1-6a9 8 0 1 1 17-4ZM8 9h8m-8 4h5"/></svg>Maksud</span></label></div></fieldset>
+              <label class="field-label" for="request" id="request-label">Apakah maksud yang ingin disampaikan?</label>
+              <div class="idea-entry"><textarea id="request" maxlength="400" rows="4" placeholder="Contoh: Budi yang baik akan sentiasa dikenang." required aria-describedby="char-count request-error"></textarea>
+              <span id="char-count">0/400</span></div>
+              <p id="request-error" class="error-text" role="alert"></p>
+              <div class="examples" aria-label="Cadangan idea"><span>Cuba:</span><button type="button" data-example="Budi yang baik akan sentiasa dikenang.">Budi bahasa</button><button type="button" data-example="Persahabatan yang kekal walaupun berjauhan.">Persahabatan</button><button type="button" data-example="Hargai alam untuk generasi akan datang.">Alam semula jadi</button></div>
+              <fieldset class="kerat-field"><legend>Bentuk pantun</legend>
+                <div class="kerat-tiles">
+                  <label><input type="radio" name="kerat" value="2"><span>2 kerat</span></label>
+                  <label><input type="radio" name="kerat" value="4" checked><span>4 kerat</span></label>
+                  <label><input type="radio" name="kerat" value="6"><span>6 kerat</span></label>
+                  <label><input type="radio" name="kerat" value="8"><span>8 kerat</span></label>
+                </div>
+              </fieldset>
+              <button class="button primary generate-button" type="submit" id="generate-button"><span aria-hidden="true">✧</span><span>Jana Pantun</span><span class="button-arrow" aria-hidden="true">→</span></button>
+              <p class="edit-hint">Baca draf, kemudian pilih Selesai untuk mendapatkan kad pantun.</p>
+              <p id="model-status" class="error-text" role="status"></p>
+            </form>
+          </section>
+        </div>
+        <aside class="featured-verse" aria-labelledby="ilham-title">
+          <h2 id="ilham-title">Contoh pantun empat kerat</h2>
+          <div id="featured-poem">
+            <div><h3>Pembayang</h3><p class="verse-line"></p><p class="verse-line"></p></div>
+            <div><h3>Maksud</h3><p class="verse-line"></p><p class="verse-line"></p></div>
+          </div>
+          <button type="button" id="use-ilham">Guna ilham ini <span aria-hidden="true">&rarr;</span></button>
+        </aside>
+      </section>
+
+      <section id="results-page" class="page" hidden aria-labelledby="results-title">
+        <button class="back-button" data-go="input">← <span>Kembali ke input</span></button>
+        <div class="hero compact"><h1 id="results-title" tabindex="-1">Pantun untuk <em>maksud anda.</em></h1><div class="request-summary"><span id="summary-label">Maksud</span><span id="request-summary"></span></div></div>
+        <div class="workspace"><article class="panel poem-panel"><div class="poem-top"><span class="eyebrow">DRAF PANTUN</span><span class="draft-tag" id="model-used">Draf AI</span></div><div class="small-rule"></div><div class="poem-group"><span class="poem-label">Pembayang</span><div id="pembayang" class="poem-lines"></div></div><div class="poem-group"><span class="poem-label">Maksud</span><div id="maksud" class="poem-lines"></div></div>
+          <div class="actions finish-actions">
+            <button class="button primary finish-button" id="finish-draft" data-go="complete"><span aria-hidden="true">✓</span> Selesai</button>
+            <button class="button secondary" id="edit-button">Sunting Pantun</button>
+            <button class="button secondary" id="regenerate-button">Jana Semula</button>
+          </div>
+          <p class="finish-hint">Pilih Selesai untuk melihat dan berkongsi kad pantun.</p>
+          <p id="generation-error" class="error-text" role="alert"></p>
+          <details class="review-panel optional-review"><summary>Maklum balas untuk penyuntingan (pilihan)</summary><p>Tandakan aspek yang ingin dikekalkan dan tulis perubahan yang anda mahukan. Maklum balas ini digunakan apabila anda memilih Jana Semula atau Perhalus Pantun.</p><div class="review-list"><label><input type="checkbox"> <span id="structure-label">Struktur empat baris</span></label><label><input type="checkbox"> <span>Rima dan bahasa</span></label><label><input type="checkbox"> <span>Kesesuaian maksud</span></label></div><label class="feedback-label" for="revision-note">Apa yang perlu diubah?</label>
+            <textarea id="revision-note" rows="2" maxlength="400" placeholder="Contoh: Kekalkan maksudnya, tetapi gunakan perkataan yang lebih mudah."></textarea>
+          </details>
+          <details class="gemini-panel">
+            <summary>Perhalus dengan Gemini</summary>
+            <p>Hantar idea, draf dan maklum balas anda kepada Google untuk cadangan bahasa dan rima.</p>
+            <button type="button" class="button secondary" id="gemini-refine">Perhalus Pantun</button>
+            <p id="gemini-status" role="status"></p>
+            <div id="gemini-compare" hidden>
+              <div class="gemini-columns"><div><h3>Draf semasa</h3><p id="gemini-before"></p></div>
+                <div><h3>Cadangan Gemini</h3><p id="gemini-after"></p></div></div>
+              <div class="actions"><button type="button" class="button primary" id="gemini-accept">Gunakan cadangan</button>
+                <button type="button" class="button secondary" id="gemini-keep">Kekalkan draf</button></div>
+            </div>
+          </details>
+          <p class="draft-note" id="automatic-checks"></p><details class="source-details"><summary>Sumber rujukan dataset</summary><p class="draft-note" id="draft-note"></p><div id="source-list"></div></details></article>
+
+        </div>
+      </section>
+
+      <section id="edit-page" class="page" hidden aria-labelledby="edit-title">
+        <button class="back-button" data-go="results">← <span>Kembali ke draf</span></button>
+        <div class="hero compact left"><h1 id="edit-title" tabindex="-1">Sunting pantun anda.</h1></div>
+        <div class="workspace"><section class="panel editor-panel"><div class="editor-meta"><label for="poem-editor" id="editor-form-label">Pantun 4 kerat</label><span id="line-count">4 baris</span></div><textarea id="poem-editor" rows="6" maxlength="2000" spellcheck="false"></textarea><div class="actions finish-actions">
+          <button class="button primary finish-button" id="finish-edit" data-go="complete"><span aria-hidden="true">✓</span> Selesai</button>
+          <button class="button secondary" id="copy-button"><span aria-hidden="true">▢</span> Salin Pantun</button><button class="button secondary" id="reset-button">Tetapkan Semula</button></div><p class="finish-hint">Pilih Selesai untuk menyediakan kad dengan suntingan ini.</p><p id="copy-status" role="status" aria-live="polite"></p></section>
+          <details class="review-panel optional-review"><summary>Semak sebelum berkongsi (pilihan)</summary><p>Gunakan senarai ini untuk menyemak suntingan anda sendiri sebelum berkongsi.</p><div class="review-list"><label><input type="checkbox"><span>Maksud disampaikan dengan jelas</span></label><label><input type="checkbox"><span>Bahasa sesuai dan sopan</span></label><label><input type="checkbox"><span>Rima dan struktur disemak</span></label></div><div class="original-request"><span class="eyebrow">IDEA ASAL</span><p id="original-request"></p></div></details>
+        </div>
+      </section>
+      <section id="complete-page" class="page" hidden aria-labelledby="complete-title">
+        <div class="share-heading">
+          <span class="completion-check" aria-hidden="true">✓</span>
+          <h1 id="complete-title" tabindex="-1">Pantun anda siap!</h1>
+          <p>Simpan kad ini atau kongsikan dengan rakan.</p>
+        </div>
+        <div id="share-card">
+          <div class="card-image">
+            <img id="share-preview" alt="Kad pantun" width="1080" height="1350" hidden>
+            <p id="share-status" role="status"></p>
+          </div>
+          <div class="card-controls">
+            <div class="card-picker">
+              <label for="card-theme">Tema kad</label>
+              <select id="card-theme" aria-describedby="auto-theme-note"><option value="">Automatik</option></select>
+              <small id="auto-theme-note" aria-live="polite"></small>
+            </div>
+            <div class="share-actions">
+              <a class="button primary" id="save-card" download="bina-pantun.png" hidden>Simpan imej PNG</a>
+              <button class="button secondary" id="share-file" type="button" hidden>Kongsi imej</button>
+            </div>
+            <div class="completion-links">
+              <button class="back-button" data-go="edit">Sunting semula</button>
+              <button class="back-button" id="new-pantun">Cipta pantun baharu</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer><span>Bina Pantun</span><span id="corpus-credit"></span></footer>
+    </div>
+  </main>
+  <dialog id="guide-dialog" aria-labelledby="guide-title"><button class="dialog-close" id="guide-close" aria-label="Tutup panduan">×</button><h2 id="guide-title">Dari idea ke serangkap pantun.</h2><ol class="guide-list"><li><strong>Pilih idea anda.</strong>Masukkan tema umum atau maksud khusus yang ingin disampaikan.</li><li><strong>Baca draf.</strong>Jika perlu, sunting sendiri, jana semula atau minta cadangan Gemini.</li><li><strong>Pilih Selesai.</strong>Anda boleh terus menyiapkan draf tanpa menyuntingnya. Pilih tema kad dan simpan atau kongsi imej.</li></ol><p class="guide-demo">Draf disimpan dalam pelayar ini.</p><details class="source-details"><summary>Maklumat sistem</summary><p id="system-status"></p><div id="dataset-status"></div></details></dialog>
+</body>
+</html>
