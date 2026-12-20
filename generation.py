@@ -117,6 +117,23 @@ def meaning_starts(request):
     return []
 
 
+# Give the model choices that can be paired with a real pembayang in a small collection.
+RHYME_HINTS = {
+    "i": "hati, diri, menemani, kembali, sepi, sejati, hari, menghargai",
+    "an": "tangan, kenangan, hujan, ingatan, impian, harapan, teman, perjalanan",
+    "a": "bersama, jiwa, kita, setia, bahagia, luka, suara, rasa",
+    "u": "waktu, dahulu, selalu, rindu, ibu, ilmu, bahu, menunggu",
+}
+
+
+def retry_ending_hints(corpus, half, attempt):
+    for plan in (("i", "an", "a", "u"), ("a", "i", "u", "an"))[attempt-1:]:
+        keys = plan[:half]
+        if all(keys[i:i+2] in corpus.openings for i in range(0, half, 2)):
+            return [RHYME_HINTS[key] for key in keys]
+    return []
+
+
 def matching_opening(corpus, meaning, draft, request, previous):
     """Find an intact, attributed pembayang for a new model-written maksud."""
     ends, keys = rhyme_parts(meaning)
@@ -346,10 +363,18 @@ def generate_pantun(corpus, model, request, mode, previous="", kerat=4, feedback
                                "Jawab JSON lines.")
                 if feedback:
                     instruction += "\nSemakan pembaca: " + revision
-                count = half + 2
-                starters = meaning_starts(request)[:count]
-                if starters:
-                    instruction += "\nSambung setiap permulaan frasa ini dengan satu gambaran yang tepat: " + json.dumps(starters)
+                endings = retry_ending_hints(corpus, half, attempt)
+                if endings:
+                    count, starters = half, []
+                    instruction += (f"\nTulis tepat {count} baris maksud sahaja. Sebut {subject} pada baris pertama. "
+                                    "Pilih satu kata akhir yang sesuai bagi setiap baris. Jangan senaraikan pilihan.")
+                    for i, choices in enumerate(endings, 1):
+                        instruction += f"\nKata akhir baris {i}: {choices}."
+                else:
+                    count = half + 2
+                    starters = meaning_starts(request)[:count]
+                    if starters:
+                        instruction += "\nSambung setiap permulaan frasa ini dengan satu gambaran yang tepat: " + json.dumps(starters)
                 candidates = parse_lines(model.generate(instruction, count, starts=starters), count)
                 paired = pair_with_meaning(corpus, candidates, half, request, previous, draft[:half])
                 if not paired:

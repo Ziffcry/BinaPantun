@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from backend import ROOT, STATIC, load_corpus, load_env
-from generation import Gemma, checks
+from generation import Corpus, Gemma, checks, generate_pantun
 
 
 class CloneTests(unittest.TestCase):
@@ -49,6 +49,19 @@ class CloneTests(unittest.TestCase):
             one = starter.records[:1]
             (root / "data/pantun.json").write_text(json.dumps(one), encoding="utf8")
             self.assertEqual(load_corpus(root).records, one)
+
+    def test_starter_retry_uses_available_rhymes(self):
+        corpus = Corpus(json.loads((ROOT / "examples/pantun.json").read_text(encoding="utf-8")))
+        meaning = ["Sahabat sejati penawar hati", "Saat jatuh kau hulur tangan",
+                   "Langkah berat kita tempuh bersama", "Budi dikenang sepanjang waktu"]
+        for half in range(1, 5):
+            with self.subTest(half=half), patch.object(Gemma, "generate") as generate:
+                generate.side_effect = ["{}", json.dumps({"lines": meaning[:half]})]
+                result = generate_pantun(corpus, Gemma(), "persahabatan", "tema", kerat=half*2)
+                self.assertIn("Kata akhir baris 1", generate.call_args.args[0])
+                self.assertTrue(result["checks"]["rhyme_hint"])
+                self.assertTrue(result["opening_reference_ids"])
+                self.assertEqual(result["poem"].splitlines()[half:], meaning[:half])
 
     def test_public_assets(self):
         for url, file in STATIC.items():
