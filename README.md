@@ -1,6 +1,10 @@
 # Bina Pantun
 
-Create a Malay pantun from a **tema** (theme) or **maksud** (intended meaning), edit it and export an illustrated card. The interface is in Bahasa Melayu.
+**Transformer-Based Pantun Generation System Using Gemma**
+
+Bina Pantun is an AI-powered Malay pantun generator that uses Gemma 3, Gemini API, and rule-based validation to generate, refine, and share traditional Malay pantun based on user-provided themes or meanings.
+
+Use the Bahasa Melayu interface to start from a **tema** (theme) or **maksud** (intended meaning), edit the draft and export an illustrated card.
 
 **Gemma** runs locally through Ollama and generates the first draft. **Gemini** is an optional online editor. Each person who wants Gemini must supply their own Google API key on their own machine. No credentials are included.
 
@@ -18,11 +22,11 @@ For the default setup, Python's standard library is sufficient. You can skip Nod
 
 ## 2. Get the project and start it
 
-On GitHub, click **Code -> HTTPS** and copy the repository URL. Replace `OWNER` in the example with the repository owner's username. Skip the first two commands if you extracted the ZIP and already opened its folder in a terminal.
+Run these commands in a terminal. If you downloaded the ZIP, extract it, open a terminal in the folder containing `backend.py` and run only the last command.
 
 ```sh
-git clone https://github.com/OWNER/bina-pantun.git
-cd bina-pantun
+git clone https://github.com/Ziffcry/BinaPantun.git
+cd BinaPantun
 ollama pull gemma3:4b
 ```
 
