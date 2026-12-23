@@ -10,6 +10,8 @@ Use the Bahasa Melayu interface to start from a **tema** (theme) or **maksud** (
 
 ## Pantun editor
 
+[Follow a sample pantun from the first idea to an illustrated card (PDF, 9 pages)](docs/BinaPantun-UI.pdf)
+
 ![Bina Pantun with Maksud selected and a prompt about long-distance friendship for a four-line pantun](docs/screenshots/pantun-editor.png)
 
 ## 1. What to install
