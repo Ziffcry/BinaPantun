@@ -8,6 +8,10 @@ Use the Bahasa Melayu interface to start from a **tema** (theme) or **maksud** (
 
 **Gemma** runs locally through Ollama and generates the first draft. **Gemini** is an optional online editor. Each person who wants Gemini must supply their own Google API key on their own machine. No credentials are included.
 
+## Pantun editor
+
+![Bina Pantun with Maksud selected and a prompt about long-distance friendship for a four-line pantun](docs/screenshots/pantun-editor.png)
+
 ## 1. What to install
 
 | Software | When you need it |
